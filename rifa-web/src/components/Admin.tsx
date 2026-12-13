@@ -3,47 +3,10 @@ import { admin, type Fila } from '../lib/api'
 import { dos } from '../lib/precio'
 import { toast } from './liquid-glass/glass-toast'
 import { useRifa } from '../state'
+import { dibujarMatriz, descargarMatriz, copiarMatriz } from '../lib/imagen'
 import type { Estado } from '../config'
 
-const COL: Record<Estado, [string, string]> = { disponible: ['#f5f5f7', '#0b0b0d'], apartado: ['#f5a623', '#2b1a00'], comprado: ['#e60012', '#ffffff'] }
-
-function rr(x: CanvasRenderingContext2D, a: number, b: number, w: number, h: number, r: number) {
-  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath()
-}
-
-function dibujar(datos: Fila[]) {
-  const W = 1080, H = 1500, cv = document.createElement('canvas'); cv.width = W; cv.height = H
-  const x = cv.getContext('2d')!
-  const c = { disponible: 0, apartado: 0, comprado: 0 } as Record<Estado, number>; datos.forEach((f) => c[f.e]++)
-  x.fillStyle = '#0b0b0d'; x.fillRect(0, 0, W, H)
-  x.fillStyle = '#e60012'; x.fillRect(0, 0, W, 230)
-  x.fillStyle = '#fff'; x.textAlign = 'center'
-  x.font = '800 66px "Inter Tight", Arial, sans-serif'; x.fillText('Rifa Nintendo Switch 2', W / 2, 100)
-  x.font = '700 36px "Inter Tight", Arial, sans-serif'; x.fillText('+ Mario Kart World + Donkey Kong Bananza (físicos)', W / 2, 152)
-  x.font = '600 28px Inter, Arial, sans-serif'; x.fillText(`$40.000 COP  |  Lotería de Boyacá  |  Libres: ${c.disponible}`, W / 2, 202)
-  const cell = 88, gap = 10, ox = (W - (cell * 10 + gap * 9)) / 2, oy = 270
-  x.font = '700 36px "Inter Tight", Arial, sans-serif'; x.textBaseline = 'middle'
-  for (let i = 0; i < 100; i++) {
-    const px = ox + (i % 10) * (cell + gap), py = oy + Math.floor(i / 10) * (cell + gap)
-    const [bg, fg] = COL[datos[i].e]
-    x.fillStyle = datos[i].e === 'comprado' ? '#2b2b30' : bg; x.beginPath(); x.arc(px + cell / 2, py + cell / 2, cell / 2, 0, Math.PI * 2); x.fill()
-    x.fillStyle = datos[i].e === 'comprado' ? '#6a6a72' : fg; x.fillText(dos(i), px + cell / 2, py + cell / 2 + 2)
-  }
-  const ly = oy + 10 * (cell + gap) + 30
-  x.textAlign = 'left'; x.font = '600 26px Inter, Arial, sans-serif'
-  ;(['disponible', 'apartado', 'comprado'] as Estado[]).forEach((k, i) => {
-    const lx = 80 + i * 330
-    x.fillStyle = k === 'comprado' ? '#2b2b30' : COL[k][0]; x.beginPath(); x.arc(lx + 17, ly + 17, 17, 0, Math.PI * 2); x.fill()
-    x.fillStyle = '#fff'; x.fillText(`${{ disponible: 'Libre', apartado: 'Apartado', comprado: 'Pagado' }[k]} (${c[k]})`, lx + 48, ly + 19)
-  })
-  x.textAlign = 'center'; x.fillStyle = '#8a8a92'; x.font = '500 24px Inter, Arial, sans-serif'
-  x.fillText('Sorteo: sábado 26 de diciembre de 2026 · Responsable: Felipe Hernández', W / 2, H - 50)
-  void rr
-  return cv
-}
-
 const bajar = (blob: Blob, nombre: string) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000) }
-const aBlob = (cv: HTMLCanvasElement) => new Promise<Blob>((ok) => cv.toBlob((b) => ok(b!), 'image/png'))
 
 export function Admin({ abierto, cerrar }: { abierto: boolean; cerrar: () => void }) {
   const { recargar } = useRifa()
@@ -65,7 +28,7 @@ export function Admin({ abierto, cerrar }: { abierto: boolean; cerrar: () => voi
 
   useEffect(() => {
     if (vista === 'imagen' && datos && cvBox.current) {
-      const cv = dibujar(datos); cv.style.width = '100%'; cv.style.borderRadius = '12px'
+      const cv = dibujarMatriz(datos.map((d) => d.e)); cv.style.width = '100%'; cv.style.borderRadius = '12px'
       cvBox.current.innerHTML = ''; cvBox.current.appendChild(cv)
     }
   }, [vista, datos])
@@ -105,8 +68,8 @@ export function Admin({ abierto, cerrar }: { abierto: boolean; cerrar: () => voi
           <div>
             <h3 className="display text-3xl">Imagen para WhatsApp</h3>
             <div className="my-4 flex flex-wrap gap-2">
-              <button className={`${btn} bg-nin`} onClick={async () => bajar(await aBlob(dibujar(datos)), `rifa-estado-${new Date().toISOString().slice(0, 10)}.png`)}>Descargar imagen (.PNG)</button>
-              <button className={`${btn} bg-[#25d366] text-[#052e16]`} onClick={async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': aBlob(dibujar(datos)) })]); toast.success('¡Imagen copiada!') } catch { toast.error('Tu navegador no permite copiar: usa Descargar') } }}>Copiar imagen</button>
+              <button className={`${btn} bg-nin`} onClick={() => descargarMatriz(datos.map((d) => d.e))}>Descargar imagen (.PNG)</button>
+              <button className={`${btn} bg-[#25d366] text-[#052e16]`} onClick={async () => { try { await copiarMatriz(datos.map((d) => d.e)); toast.success('¡Imagen copiada!') } catch { toast.error('Tu navegador no permite copiar: usa Descargar') } }}>Copiar imagen</button>
               <button className={`${btn} bg-white/10`} onClick={() => setVista('panel')}>Volver</button>
             </div>
             <div ref={cvBox} className="max-w-md" />

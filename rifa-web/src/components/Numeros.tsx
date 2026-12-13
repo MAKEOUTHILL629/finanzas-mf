@@ -4,6 +4,8 @@ import { useRifa } from '../state'
 import { CFG, type Estado } from '../config'
 import { dos, mejorPrecio, pesos } from '../lib/precio'
 import { Pedido } from './Pedido'
+import { toast } from './liquid-glass/glass-toast'
+import { compartirMatriz, copiarMatriz, descargarMatriz, puedeCompartir, puedeCopiar } from '../lib/imagen'
 
 export function Numeros() {
   const { mapa, sel, filtro, setFiltro, alternar, conteo, cargado } = useRifa()
@@ -41,6 +43,18 @@ export function Numeros() {
               <button key={n} className={`ficha ${e}${s ? ' sel' : ''}${filtro !== 'todos' && filtro !== e ? ' fuera' : ''}`} disabled={e !== 'disponible'} aria-pressed={s} aria-label={`Número ${dos(n)}, ${e}`} onClick={() => alternar(n)}>{dos(n)}</button>
             )
           })}
+        </div>
+
+        <div className="rv mt-10 flex flex-col gap-4 rounded-[24px] border border-white/12 bg-white/[0.04] p-5 md:flex-row md:items-center md:justify-between md:p-6">
+          <div>
+            <p className="text-[clamp(1.05rem,2vw,1.3rem)] font-semibold">Llévate la matriz en una imagen</p>
+            <p className="mt-1 text-[14px] text-white/55">Con los números libres y los ya tomados de este momento. Ideal para mandarla por WhatsApp o subirla a tus estados.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <GlassButton size="md" onClick={() => descargarMatriz(mapa).then(() => toast.success('Imagen descargada')).catch(() => toast.error('No se pudo crear la imagen'))}>Descargar</GlassButton>
+            {puedeCopiar() && <GlassButton size="md" onClick={() => copiarMatriz(mapa).then(() => toast.success('¡Imagen copiada!')).catch(() => toast.error('No se pudo copiar: usa Descargar'))}>Copiar</GlassButton>}
+            {puedeCompartir() && <GlassButton size="md" onClick={() => compartirMatriz(mapa).catch((e) => e?.name !== 'AbortError' && toast.error('No se pudo compartir: usa Descargar'))}>Compartir</GlassButton>}
+          </div>
         </div>
       </div>
 
