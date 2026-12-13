@@ -10,7 +10,7 @@
     "serve:prod": "http-server dist/finanzas-mf/browser -p 8080 -o",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "build:vercel": "ng build --configuration production --base-href /app/ && node scripts/assemble-site.mjs"
+    "build:vercel": "npm --prefix rifa-web ci && npm --prefix rifa-web run build && ng build --configuration production --base-href /app/ && node scripts/assemble-site.mjs"
   },
   "private": true,
   "dependencies": {
