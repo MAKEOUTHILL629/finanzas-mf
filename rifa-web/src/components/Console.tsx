@@ -1,41 +1,58 @@
-/** Consola dibujada a mano: los Joy-Con llegan desde los lados y se acoplan según --a (1 = separados, 0 = acoplados). */
-export function Console() {
+import type { ReactNode } from 'react'
+
+/**
+ * Consola dibujada a mano, con las proporciones de una Switch 2: tablet de pantalla grande y marcos finos, y Joy-Con 2 negros
+ * con acentos azul y rojo. `--a` separa los Joy-Con (0 = acoplados). `children` va sobre la pantalla (el video).
+ * Medidas en un lienzo de 1010 x 430; la pantalla va de (211,50) a (799,380).
+ */
+export const PANTALLA = { l: (211 / 1010) * 100, t: (50 / 430) * 100, w: (588 / 1010) * 100, h: (330 / 430) * 100 }
+
+export function Console({ children }: { children?: ReactNode }) {
   return (
-    <svg viewBox="0 0 900 460" className="w-full overflow-visible" role="img" aria-label="Nintendo Switch 2 con Joy-Con azul y rojo">
-      <defs>
-        <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38e4ff" /><stop offset="1" stopColor="#0092b3" /></linearGradient>
-        <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff7480" /><stop offset="1" stopColor="#cc0019" /></linearGradient>
-        <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b1d24" /><stop offset="1" stopColor="#0a0b0f" /></linearGradient>
-        <radialGradient id="gScreen" cx=".25" cy=".15" r="1.1"><stop offset="0" stopColor="#ffb08f" /><stop offset=".4" stopColor="#e60012" /><stop offset="1" stopColor="#1a0636" /></radialGradient>
-        <filter id="soft"><feGaussianBlur stdDeviation="14" /></filter>
-      </defs>
-      <ellipse cx="450" cy="438" rx="330" ry="18" fill="#000" opacity=".55" filter="url(#soft)" />
-      {/* cuerpo y pantalla */}
-      <g>
-        <rect x="170" y="28" width="560" height="394" rx="34" fill="url(#gBody)" stroke="#2c2f3a" strokeWidth="2" />
-        <rect x="192" y="50" width="516" height="350" rx="16" fill="#05060a" />
-        <g style={{ opacity: 'calc(.18 + var(--b) * .82)' }}>
-          <rect x="192" y="50" width="516" height="350" rx="16" fill="url(#gScreen)" />
-          <path d="M192 330 Q450 250 708 330 L708 384 Q708 400 692 400 L208 400 Q192 400 192 384Z" fill="#fff" opacity=".1" />
-          <text x="450" y="205" textAnchor="middle" fontFamily="Inter Tight, Inter, sans-serif" fontWeight="800" fontSize="58" fill="#fff" letterSpacing="-3">SWITCH</text>
-          <text x="450" y="300" textAnchor="middle" fontFamily="Inter Tight, Inter, sans-serif" fontWeight="900" fontSize="116" fill="#fff" letterSpacing="-6">2</text>
+    <div className="relative w-full" style={{ aspectRatio: '1010 / 430' }}>
+      <svg viewBox="0 0 1010 430" className="absolute inset-0 h-full w-full overflow-visible" role="img" aria-label="Nintendo Switch 2 con Joy-Con 2">
+        <defs>
+          <linearGradient id="gTab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#23252c" /><stop offset=".5" stopColor="#101116" /><stop offset="1" stopColor="#07080b" /></linearGradient>
+          <linearGradient id="gJc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2c2e36" /><stop offset=".55" stopColor="#15161b" /><stop offset="1" stopColor="#0a0b0e" /></linearGradient>
+          <linearGradient id="gShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset=".5" stopColor="#fff" stopOpacity=".22" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
+          <filter id="sombra" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="18" /></filter>
+        </defs>
+        <ellipse cx="505" cy="420" rx="430" ry="20" fill="#000" opacity=".45" filter="url(#sombra)" />
+
+        {/* Tablet */}
+        <rect x="150" y="20" width="710" height="390" rx="26" fill="url(#gTab)" />
+        <rect x="151" y="21" width="708" height="388" rx="25" fill="none" stroke="#fff" strokeOpacity=".16" strokeWidth="1.4" />
+        <rect x="330" y="20" width="350" height="2.6" rx="1.3" fill="url(#gShine)" />
+        <rect x="236" y="12" width="46" height="9" rx="4" fill="#1a1c22" /><rect x="296" y="12" width="26" height="9" rx="4" fill="#1a1c22" /><rect x="328" y="12" width="26" height="9" rx="4" fill="#1a1c22" />
+        <rect x="204" y="42" width="602" height="346" rx="12" fill="#030406" />
+        <rect x="211" y="50" width="588" height="330" rx="7" fill="#05060a" />
+
+        {/* Joy-Con 2 izquierdo */}
+        <g style={{ transform: 'translateX(calc(var(--a) * -170px)) rotate(calc(var(--a) * -6deg))', transformOrigin: '95px 215px' }}>
+          <path d="M150 20 H92 Q40 20 40 72 V358 Q40 410 92 410 H150 Z" fill="url(#gJc)" />
+          <path d="M150 21 H92 Q41 21 41 72" fill="none" stroke="#fff" strokeOpacity=".16" strokeWidth="1.4" />
+          <rect x="140" y="46" width="6" height="338" rx="3" fill="#18b5d8" opacity=".9" />
+          <circle cx="92" cy="120" r="34" fill="#0b0c10" /><circle cx="92" cy="120" r="30" fill="none" stroke="#18b5d8" strokeWidth="3" />
+          <circle cx="92" cy="120" r="21" fill="#2a2c34" /><circle cx="92" cy="120" r="15" fill="#15161b" />
+          <rect x="86" y="46" width="14" height="4" rx="2" fill="#fff" opacity=".4" />
+          {[[92, 262], [64, 292], [120, 292], [92, 322]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="13" fill="#1d1f26" stroke="#fff" strokeOpacity=".1" />)}
+          <rect x="74" y="364" width="36" height="9" rx="4.5" fill="#1d1f26" />
         </g>
-      </g>
-      {/* Joy-Con izquierdo */}
-      <g style={{ transform: 'translateX(calc(var(--a) * -190px)) rotate(calc(var(--a) * -7deg))', transformOrigin: '90px 225px' }}>
-        <rect x="26" y="40" width="150" height="370" rx="52" fill="url(#gBlue)" />
-        <circle cx="101" cy="132" r="30" fill="#07424f" /><circle cx="101" cy="132" r="20" fill="#14141a" />
-        <rect x="64" y="40" width="26" height="6" rx="3" fill="#fff" opacity=".35" />
-        {[[101, 268], [75, 294], [127, 294], [101, 320]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="11" fill="#07424f" />)}
-        <rect x="150" y="150" width="28" height="140" rx="8" fill="#0a0b0f" opacity=".55" />
-      </g>
-      {/* Joy-Con derecho */}
-      <g style={{ transform: 'translateX(calc(var(--a) * 190px)) rotate(calc(var(--a) * 7deg))', transformOrigin: '810px 225px' }}>
-        <rect x="724" y="40" width="150" height="370" rx="52" fill="url(#gRed)" />
-        {[[799, 112], [773, 138], [825, 138], [799, 164]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="11" fill="#6b0012" />)}
-        <circle cx="799" cy="290" r="30" fill="#6b0012" /><circle cx="799" cy="290" r="20" fill="#14141a" />
-        <rect x="722" y="150" width="28" height="140" rx="8" fill="#0a0b0f" opacity=".55" />
-      </g>
-    </svg>
+
+        {/* Joy-Con 2 derecho */}
+        <g style={{ transform: 'translateX(calc(var(--a) * 170px)) rotate(calc(var(--a) * 6deg))', transformOrigin: '915px 215px' }}>
+          <path d="M860 20 H918 Q970 20 970 72 V358 Q970 410 918 410 H860 Z" fill="url(#gJc)" />
+          <path d="M860 21 H918 Q969 21 969 72" fill="none" stroke="#fff" strokeOpacity=".16" strokeWidth="1.4" />
+          <rect x="864" y="46" width="6" height="338" rx="3" fill="#ff4a5a" opacity=".9" />
+          {[[918, 108], [890, 138], [946, 138], [918, 168]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="13" fill="#1d1f26" stroke="#fff" strokeOpacity=".1" />)}
+          <circle cx="918" cy="280" r="34" fill="#0b0c10" /><circle cx="918" cy="280" r="30" fill="none" stroke="#ff4a5a" strokeWidth="3" />
+          <circle cx="918" cy="280" r="21" fill="#2a2c34" /><circle cx="918" cy="280" r="15" fill="#15161b" />
+          <rect x="900" y="364" width="36" height="9" rx="4.5" fill="#1d1f26" />
+        </g>
+      </svg>
+      <div className="absolute overflow-hidden rounded-[0.7%] bg-[#05060a]" style={{ left: `${PANTALLA.l}%`, top: `${PANTALLA.t}%`, width: `${PANTALLA.w}%`, height: `${PANTALLA.h}%` }}>
+        {children}
+      </div>
+    </div>
   )
 }
