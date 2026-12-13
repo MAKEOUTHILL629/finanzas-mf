@@ -8,6 +8,8 @@ import { Premio } from './components/Premio'
 import { Numeros } from './components/Numeros'
 import { Precios, Reglas, Responsable } from './components/Resto'
 import { Admin } from './components/Admin'
+import { Meta } from './components/Meta'
+import { Pildora } from './components/Pildora'
 import { useSmoothScroll, useReveal, irA } from './hooks/scroll'
 import { CFG } from './config'
 
@@ -38,6 +40,7 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
+        <Meta />
         <VideoSection id="mario-kart" video={CFG.videos.marioKart} etiqueta="Incluido · Físico" titulo="Mario Kart World" acento="#ff5565" puntos={['Un mundo abierto para recorrer, no solo pistas.', 'Hasta 24 corredores en la misma carrera.', 'Cartucho con caja original.']} />
         <VideoSection id="donkey-kong" video={CFG.videos.donkeyKong} etiqueta="Incluido · Físico" titulo="Donkey Kong Bananza" acento="#ffd23f" puntos={['Un mundo que se rompe a puñetazos.', 'Excava, aplasta y abre tu propio camino.', 'Cartucho con caja original.']} invertir />
         <Premio />
@@ -46,6 +49,7 @@ export default function App() {
         <Reglas />
         <Responsable abrirAdmin={() => setAdmin(true)} />
       </main>
+      <Pildora />
       <Admin abierto={admin} cerrar={() => setAdmin(false)} />
       <GlassToaster />
     </RifaProvider>
