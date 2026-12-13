@@ -3,7 +3,7 @@ window.RIFA = {
   responsable: 'Felipe Hernández',
   // WhatsApp del organizador: código de país + número, sin + ni espacios. Ej: '573001234567'.
   // Si queda vacío, WhatsApp deja elegir el contacto al abrir el mensaje.
-  whatsapp: '',
+  whatsapp: '573043865837',
   precioBase: 40000,
   combos: [
     { n: 5, precio: 170000 },
