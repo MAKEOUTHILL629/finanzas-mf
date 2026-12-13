@@ -9,7 +9,8 @@
     "build": "ng build",
     "serve:prod": "http-server dist/finanzas-mf/browser -p 8080 -o",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "build:vercel": "ng build --configuration production --base-href /app/ && node scripts/assemble-site.mjs"
   },
   "private": true,
   "dependencies": {
@@ -25,6 +26,7 @@
     "@angular/router": "^18.1.0",
     "chart.js": "^4.3.0",
     "ng2-charts": "^6.0.1",
+    "pg": "^8.23.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.3"
