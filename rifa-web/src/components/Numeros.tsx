@@ -10,15 +10,12 @@ import { compartirMatriz, copiarMatriz, descargarMatriz, puedeCompartir, puedeCo
 export function Numeros() {
   const { mapa, sel, filtro, setFiltro, alternar, conteo, cargado } = useRifa()
   const [abierto, setAbierto] = useState(false)
+  const [angosto] = useState(() => matchMedia('(max-width: 640px)').matches) // en celular, filtros sin contador para que quepan
   const total = sel.length ? mejorPrecio(sel.length) : 0
   const ahorro = sel.length * CFG.precioBase - total
   const lista = [...sel].sort((a, b) => a - b)
-  const opciones = [
-    { value: 'todos', label: `Todos ${100}` },
-    { value: 'disponible', label: `Libres ${conteo.disponible}` },
-    { value: 'apartado', label: `Apartados ${conteo.apartado}` },
-    { value: 'comprado', label: `Pagados ${conteo.comprado}` },
-  ] as const
+  const opciones = ([['todos', 'Todos', 100], ['disponible', 'Libres', conteo.disponible], ['apartado', 'Apartados', conteo.apartado], ['comprado', 'Pagados', conteo.comprado]] as const)
+    .map(([value, t, n]) => ({ value, label: angosto ? t : `${t} ${n}` }))
 
   return (
     <section id="numeros" className="relative bg-ink pt-[14vh] pb-[22vh]">
@@ -28,7 +25,7 @@ export function Numeros() {
         <p className="rv mt-5 max-w-xl text-[clamp(1rem,1.8vw,1.2rem)] text-white/60">Del 00 al 99. Toca uno o varios, el precio se ajusta solo al mejor combo.</p>
 
         <div className="rv mt-10 flex flex-wrap items-center justify-between gap-4">
-          <GlassTabs aria-label="Filtrar números" size="lg" value={filtro} onValueChange={(v) => setFiltro(v as 'todos' | Estado)} options={opciones as never} />
+          <GlassTabs aria-label="Filtrar números" size={angosto ? 'sm' : 'lg'} value={filtro} onValueChange={(v) => setFiltro(v as 'todos' | Estado)} options={opciones as never} />
           <div className="flex items-center gap-4 text-[13px] text-white/55">
             <span className="flex items-center gap-2"><i className="size-3 rounded-full bg-paper" />Libre</span>
             <span className="flex items-center gap-2"><i className="size-3 rounded-full bg-[#f5a623]" />Apartado 24 h</span>

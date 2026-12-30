@@ -55,7 +55,7 @@ Regla: **rojo + negro + blanco son el 90 %.** El azul y el coral aparecen solo c
 
 - Segunda persona, cálida, frases cortas: "Elige tu número.", "Reglas del juego.", "Todo lo que trae la caja."
 - Sin signos de exclamación en cadena, sin "increíble", "exclusivo", "no te lo pierdas".
-- Los datos duros siempre visibles: **$40.000 por número**, **Lotería de Boyacá**, **26 de diciembre**, **juegos físicos**.
+- Los datos duros siempre visibles: **$40.000 por número**, **Lotería de Boyacá**, **30 de enero**, **juegos físicos**.
 
 ## 7. Qué evitar (lo que delata a una IA genérica)
 
@@ -103,13 +103,13 @@ Same scene, add two physical Nintendo Switch game cartridge boxes leaning at the
 
 | Elemento | Texto | Fuente |
 | :-- | :-- | :-- |
-| Etiqueta pequeña, arriba | `LA RIFA DE FELIPE · DICIEMBRE 2026` | Inter, mayúsculas, espaciado amplio, blanco 80 % |
+| Etiqueta pequeña, arriba | `LA RIFA DE FELIPE · ENERO 2027` | Inter, mayúsculas, espaciado amplio, blanco 80 % |
 | Titular | `Switch 2` (el "2" en blanco, no en otro color) | Inter Tight ExtraBold, blanco, ~160 px |
 | Línea de apoyo | *y un número con tu suerte.* | Instrument Serif Italic, blanco |
 | Contenido | `+ Mario Kart World + Donkey Kong Bananza · físicos` | Inter Medium, blanco |
 | Dato clave | `$40.000 por número` | Inter Tight ExtraBold, en una píldora blanca con texto negro |
 | Combo | `5 números por $170.000` | Inter, blanco 80 % |
-| Pie | `Lotería de Boyacá · sábado 26 de diciembre` | Inter, mayúsculas, pequeño |
+| Pie | `Lotería de Boyacá · sábado 30 de enero` | Inter, mayúsculas, pequeño |
 | Contacto (opcional) | `Escríbeme por WhatsApp: 304 386 5837` y `makefinanzas.lat` | Inter Medium |
 
 Jerarquía: titular > precio > contenido > fecha. Nunca más de cuatro tamaños de texto.
@@ -117,7 +117,7 @@ Jerarquía: titular > precio > contenido > fecha. Nunca más de cuatro tamaños 
 ## Si quieres que la IA genere también el diseño completo (menos recomendado)
 
 ```
-Vertical social media poster, 4:5, for a Nintendo Switch 2 raffle. Flat solid red background (#E60012). Huge white bold geometric sans-serif headline "Switch 2" at the top, with a small italic serif line under it. A realistic matte-black Switch 2 console with dark Joy-Con 2, cropped by the bottom edge. A white pill-shaped badge reading "$40.000 por número". Small uppercase white caption at the bottom: "Lotería de Boyacá · 26 de diciembre". Clean, minimal, lots of empty space, editorial, confident. No gradients, no glow, no neon, no extra decoration.
+Vertical social media poster, 4:5, for a Nintendo Switch 2 raffle. Flat solid red background (#E60012). Huge white bold geometric sans-serif headline "Switch 2" at the top, with a small italic serif line under it. A realistic matte-black Switch 2 console with dark Joy-Con 2, cropped by the bottom edge. A white pill-shaped badge reading "$40.000 por número". Small uppercase white caption at the bottom: "Lotería de Boyacá · 30 de enero". Clean, minimal, lots of empty space, editorial, confident. No gradients, no glow, no neon, no extra decoration.
 ```
 
 Revisa siempre el texto generado: si hay letras raras, pon el texto tú en Canva.

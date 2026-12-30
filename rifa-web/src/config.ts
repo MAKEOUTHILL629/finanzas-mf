@@ -9,7 +9,8 @@ export const CFG = {
     { n: 1, precio: 40000 },
   ],
   precioBase: 40000,
-  fechaSorteo: '2026-12-26T22:00:00-05:00',
+  fechaSorteo: '2027-01-30T22:00:00-05:00', // último sábado de enero
+  fechaTexto: 'sábado 30 de enero de 2027',
   quorum: 80,
   pagos: { nequi: '', daviplata: '', bancolombia: '', llave: '@luish9910' },
   videos: { marioKart: 'I-wJSk1xZsw', donkeyKong: 'wxCQ2Ht_UKA' },

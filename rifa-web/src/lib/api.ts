@@ -1,5 +1,11 @@
 import { CFG, type Estado } from '../config'
-export type Fila = { n: number; e: Estado; nombre?: string | null; telefono?: string | null; nota?: string | null }
+export type Datos = {
+  nombre?: string | null; telefono?: string | null; nota?: string | null
+  medio_pago?: string | null; cuenta_destino?: string | null; pago_desde?: string | null
+  fecha_pago?: string | null; vendedor?: string | null; vendedor_detalle?: string | null
+  dinero_entregado?: boolean
+}
+export type Fila = Datos & { n: number; e: Estado; monto?: number | null; apartado_hasta?: string | null }
 
 export async function getEstado(): Promise<Fila[]> {
   const r = await fetch(CFG.api + '/estado', { cache: 'no-store' })

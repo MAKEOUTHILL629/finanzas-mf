@@ -14,7 +14,7 @@ export function Meta() {
     <section className="bg-black py-[12vh]">
       <div className="wrap grid items-end gap-[7vh] md:grid-cols-2 md:gap-16">
         <div className="rv">
-          <p className="mb-4 text-[13px] font-semibold tracking-[0.22em] text-nin uppercase">Sorteo · sábado 26 de diciembre</p>
+          <p className="mb-4 text-[13px] font-semibold tracking-[0.22em] text-nin uppercase">Sorteo · sábado 30 de enero</p>
           <div className="flex gap-3 md:gap-5">
             {partes.map(([v, l]) => (
               <div key={l} className="min-w-0 flex-1"><p className="display tabular-nums text-[clamp(2.6rem,9vw,5.4rem)]">{String(v).padStart(2, '0')}</p><p className="mt-1 text-[12px] tracking-[0.18em] text-white/45 uppercase">{l}</p></div>
