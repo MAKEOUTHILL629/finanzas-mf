@@ -15,7 +15,8 @@ module.exports = async (req, res) => {
     await cliente.query('begin');
     const r = await cliente.query(
       `update rifa_numeros
-          set estado = 'apartado', nombre = $2, telefono = $3,
+          set estado = 'apartado', nombre = $2, telefono = $3, nota = null, medio_pago = null, cuenta_destino = null,
+              pago_desde = null, monto = null, fecha_pago = null, vendedor = null, vendedor_detalle = null, dinero_entregado = false,
               apartado_hasta = now() + interval '24 hours', actualizado_en = now()
         where numero = any($1::smallint[])
           and (estado = 'disponible' or (estado = 'apartado' and apartado_hasta < now()))

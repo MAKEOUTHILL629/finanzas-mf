@@ -4,9 +4,12 @@ const crypto = require('crypto');
 let pool;
 function db() {
   if (!pool) {
-    const url = process.env.RIFA_DATABASE_URL || process.env.DATABASE_URL;
-    if (!url) throw new Error('Falta DATABASE_URL');
-    pool = new Pool({ connectionString: url, max: 3, ssl: { rejectUnauthorized: false } });
+    let url = (process.env.RIFA_DATABASE_URL || process.env.DATABASE_URL || '').trim().replace(/^["']|["']$/g, '');
+    if (!url) throw Object.assign(new Error('Falta DATABASE_URL'), { code: 'SIN_URL' });
+    if (url.includes('[YOUR-')) throw Object.assign(new Error('Contrasena sin reemplazar'), { code: 'SIN_CLAVE' });
+    // Los parametros tipo ?pgbouncer=true son de Prisma; pg no los necesita.
+    url = url.split('?')[0];
+    pool = new Pool({ connectionTimeoutMillis: 10000, connectionString: url, max: 3, ssl: { rejectUnauthorized: false } });
   }
   return pool;
 }
@@ -39,4 +42,14 @@ function json(res, codigo, cuerpo) {
   res.status(codigo).json(cuerpo);
 }
 
-module.exports = { db, ESTADO_EFECTIVO, pinValido, numerosValidos, json };
+// Mensaje util para el organizador, sin revelar la cadena de conexion.
+function motivo(e) {
+  const c = e && e.code;
+  if (c === 'SIN_URL') return 'Falta la variable DATABASE_URL en Vercel.';
+  if (c === 'SIN_CLAVE') return 'DATABASE_URL todavia tiene [YOUR-DATABASE-PASSWORD]: pon la contrasena real.';
+  if (c === '28P01' || c === '28000') return 'La contrasena o el usuario de DATABASE_URL no son correctos.';
+  if (c === 'ENOTFOUND' || c === 'ENETUNREACH' || c === 'ETIMEDOUT') return 'No se alcanza el servidor: usa la cadena del pooler (pooler.supabase.com:6543).';
+  return 'Error de base de datos (' + (c || 'sin codigo') + ').';
+}
+
+module.exports = { motivo, db, ESTADO_EFECTIVO, pinValido, numerosValidos, json };

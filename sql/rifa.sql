@@ -12,3 +12,14 @@ create table if not exists public.rifa_numeros (
 );
 alter table public.rifa_numeros enable row level security;
 insert into public.rifa_numeros (numero) select generate_series(0,99) on conflict do nothing;
+
+-- Registro de pago y de quien vendio (lo llena el administrador).
+alter table public.rifa_numeros
+  add column if not exists medio_pago       text,     -- Nequi, Daviplata, Bre-B, efectivo...
+  add column if not exists cuenta_destino   text,     -- a que cuenta llego la plata
+  add column if not exists pago_desde       text,     -- desde que numero o cuenta pagaron
+  add column if not exists monto            integer,  -- pesos, por numero
+  add column if not exists fecha_pago       date,
+  add column if not exists vendedor         text,     -- quien ayudo a venderlo
+  add column if not exists vendedor_detalle text,
+  add column if not exists dinero_entregado boolean not null default false; -- el vendedor ya entrego la plata

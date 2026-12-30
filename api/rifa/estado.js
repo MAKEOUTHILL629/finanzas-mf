@@ -1,4 +1,4 @@
-const { db, ESTADO_EFECTIVO, json } = require('./_db');
+const { db, ESTADO_EFECTIVO, json, motivo } = require('./_db');
 
 // Publico: solo numero y estado, nunca datos de personas.
 module.exports = async (req, res) => {
@@ -9,6 +9,6 @@ module.exports = async (req, res) => {
     json(res, 200, { numeros: rows });
   } catch (e) {
     console.error(e);
-    json(res, 500, { error: 'No se pudo cargar el estado de la rifa' });
+    json(res, 500, { error: 'No se pudo cargar el estado de la rifa', detalle: motivo(e) });
   }
 };

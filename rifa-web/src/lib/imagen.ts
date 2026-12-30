@@ -32,7 +32,7 @@ export function dibujarMatriz(estados: Estado[]) {
     x.fillStyle = '#fff'; x.fillText(`${NOMBRE[k]} (${c[k]})`, lx + 48, ly + 19)
   })
   x.textAlign = 'center'; x.fillStyle = '#8a8a92'; x.font = '500 24px Inter, Arial, sans-serif'
-  x.fillText('Sorteo: sábado 26 de diciembre de 2026 · Responsable: Felipe Hernández', W / 2, H - 50)
+  x.fillText('Sorteo: sábado 30 de enero de 2027 · Responsable: Felipe Hernández', W / 2, H - 50)
   return cv
 }
 

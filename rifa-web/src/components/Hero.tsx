@@ -40,7 +40,7 @@ function Marca() {
         <span className="display text-[clamp(5rem,17vw,12rem)] !leading-[.8] !tracking-[-0.06em]">2</span>
       </div>
       <span className="text-[clamp(.9rem,2.6vw,1.6rem)] font-extrabold tracking-[0.42em] uppercase">Switch</span>
-      <span className="mt-2 text-[clamp(.8rem,1.8vw,1rem)] font-medium text-white/85">La rifa de Felipe · Diciembre 2026</span>
+      <span className="mt-2 text-[clamp(.8rem,1.8vw,1rem)] font-medium text-white/85">La rifa de Felipe · Enero 2027</span>
     </div>
   )
 }
