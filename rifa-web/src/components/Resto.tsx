@@ -35,8 +35,6 @@ export function Precios() {
 
 const REGLAS: [string, string][] = [
   ['Cómo se juega', 'Son 100 números, del 00 al 99. Gana el que coincida con las dos últimas cifras del premio mayor de la Lotería de Boyacá, el sábado 30 de enero de 2027.'],
-  ['Mínimo para jugar: 80%', 'El sorteo se juega en la fecha solo si hay al menos 80 números pagados.'],
-  ['Si no se llega al 80%', 'La rifa pasa automáticamente al siguiente sábado con la misma Lotería de Boyacá y se conservan todos los números ya pagados.'],
   ['Apartado no es pagado', 'Un número apartado se reserva máximo 24 horas. Si no llega el comprobante, vuelve a quedar libre. Boleta paga, boleta que juega: un número solo apartado el día del sorteo no puede reclamar el premio.'],
   ['Cómo se paga', 'Nequi, Daviplata, transferencia bancaria o llave Bre-B. El número pasa a pagado cuando se verifica el pago.'],
   ['Juegos en físico', 'Mario Kart World y Donkey Kong Bananza se entregan en cartucho con caja original, sin depender de cuentas digitales.'],

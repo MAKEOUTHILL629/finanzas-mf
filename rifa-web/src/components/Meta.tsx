@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { CFG } from '../config'
 import { useRifa } from '../state'
 
-/** Cuenta regresiva y barra de avance hacia el 80% que hace falta para jugar. */
+/** Cuenta regresiva y barra de números ya pagados. */
 export function Meta() {
   const { conteo } = useRifa()
   const [now, setNow] = useState(Date.now())
@@ -22,12 +22,11 @@ export function Meta() {
           </div>
         </div>
         <div className="rv">
-          <div className="mb-3 flex items-baseline justify-between"><p className="display text-[clamp(1.6rem,4vw,2.4rem)] !tracking-[-0.03em]">{pag} <span className="text-white/45">de 100 pagados</span></p><p className="text-[13px] text-white/50">Meta: {CFG.quorum} para jugar</p></div>
-          <div className="relative h-3 rounded-full bg-white/12">
+          <p className="display mb-3 text-[clamp(1.6rem,4vw,2.4rem)] !tracking-[-0.03em]">{pag} <span className="text-white/45">de 100 pagados</span></p>
+          <div className="h-3 rounded-full bg-white/12">
             <div className="h-full rounded-full bg-nin transition-[width] duration-700" style={{ width: `${pag}%` }} />
-            <div className="absolute -top-2 -bottom-2 w-0.5 rounded bg-white" style={{ left: `${CFG.quorum}%` }} />
           </div>
-          <p className="mt-3 text-[13px] text-white/50">{pag >= CFG.quorum ? 'Meta alcanzada: el sorteo juega ese sábado.' : `Faltan ${CFG.quorum - pag} números pagados. Si no se llega, la rifa pasa al siguiente sábado.`}</p>
+          <p className="mt-3 text-[13px] text-white/50">{conteo.disponible ? `Números libres: ${conteo.disponible}.` : 'Ya no quedan números libres.'}</p>
         </div>
       </div>
     </section>
